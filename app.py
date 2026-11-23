@@ -127,32 +127,22 @@ def get_trends():
         return all(e["poo_type"] in NORMAL_TYPES for e in entries)
 
     def calc_streaks(predicate):
+        # Count consecutive *logged* days satisfying the predicate.
+        # Unlogged days are ignored so a missed log day doesn't break a streak.
         best = 0
         run = 0
-        last_match = None
-
         for d in sorted_dates:
-            day = date_cls.fromisoformat(d)
             if predicate(by_date[d]):
-                consecutive = last_match is not None and (day - last_match).days == 1
-                run = run + 1 if consecutive else 1
+                run += 1
                 best = max(best, run)
-                last_match = day
             else:
                 run = 0
-                last_match = None
 
-        # Current streak: walk most-recent dates backwards
         current = 0
-        prev = None
         for d in reversed(sorted_dates):
-            day = date_cls.fromisoformat(d)
             if not predicate(by_date[d]):
                 break
-            if prev is not None and (prev - day).days != 1:
-                break
             current += 1
-            prev = day
 
         return {"current": current, "best": best}
 
