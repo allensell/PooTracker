@@ -60,6 +60,8 @@ Streaks count consecutive **calendar days** with at least one entry — a day wi
 
 Click the **History** tab in the navigation to view all entries. The entry count is shown in the page heading. Entries can be deleted individually from this page.
 
+Click **⬇ Download CSV** in the history page header to download all entries as `poo_tracker_export.csv`, sorted oldest-to-newest, with columns: `id`, `date`, `blood`, `poo_type`, `recorded_at`.
+
 ### Bristol Stool Scale Reference
 
 | Type | Description | Notes |
@@ -94,6 +96,7 @@ Example entry:
 |--------|----------|-------------|
 | `GET` | `/` | Main app page (form, charts, streaks) |
 | `GET` | `/history` | History page |
+| `GET` | `/api/export/csv` | Download all entries as a CSV file |
 | `GET` | `/api/data` | All entries (newest first) |
 | `GET` | `/api/stats` | Aggregated totals by blood level and type |
 | `GET` | `/api/trends` | Current and best streaks for blood-free and healthy-type days |
