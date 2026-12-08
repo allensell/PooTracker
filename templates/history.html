@@ -19,7 +19,10 @@
 
   <main>
     <section class="card">
-      <h2>History <span id="entry-count" class="entry-count"></span></h2>
+      <div class="card-header">
+        <h2>History <span id="entry-count" class="entry-count"></span></h2>
+        <a href="/api/export/csv" class="btn-export" download>⬇ Download CSV</a>
+      </div>
       <div id="entries-container">
         <p class="empty-state">No entries yet. <a href="/" class="link">Log one!</a></p>
       </div>

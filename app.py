@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, Response
 import json
 import os
 from datetime import datetime, date as date_cls
@@ -151,6 +151,26 @@ def get_trends():
         "any_blood":   calc_streaks(any_blood_day),
         "normal_type": calc_streaks(normal_type_day),
     })
+
+
+@app.route("/api/export/csv")
+def export_csv():
+    import csv, io
+    data = load_data()
+    data.sort(key=lambda e: e.get("date", ""))
+
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["id", "date", "blood", "poo_type", "recorded_at"])
+    for e in data:
+        writer.writerow([e.get("id"), e.get("date"), e.get("blood"),
+                         e.get("poo_type"), e.get("recorded_at")])
+
+    return Response(
+        buf.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=poo_tracker_export.csv"},
+    )
 
 
 if __name__ == "__main__":
